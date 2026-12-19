@@ -1,0 +1,535 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Zenkai DE Team v6 · Medizinische Akten</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1118;color:#edf3fa;font:14px/1.45 system-ui,sans-serif;--mint:#57e3c0;--line:#293440;--muted:#97a7b9;color-scheme:dark}header,nav,.row,h2,.chips,.bar{display:flex;align-items:center;gap:10px}header{background:#121923;border-bottom:1px solid var(--line);height:68px;padding:0 4%;gap:30px}strong{font-size:17px;letter-spacing:1px;white-space:nowrap}strong span,b,.on,summary{color:var(--mint)}svg{vertical-align:middle;flex-shrink:0}button,input,textarea,select{font:inherit;color:inherit;border:1px solid #334051;border-radius:8px;background:#1a2431;padding:10px 13px}button,summary,select{cursor:pointer}button{font-weight:550;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:8px}button:hover,.on{background:#163632;border-color:#339981;color:var(--mint)}.primary{background:var(--mint);color:#08241f;border-color:transparent}.primary:hover{background:#90f4d8;color:#051d18}.push{margin-left:auto}nav button,.icon{background:none;border-color:transparent;color:#aab8ca}nav button:first-child{color:var(--mint);border-radius:0;border-bottom:2px solid;height:68px}main{width:92%;max-width:1550px;margin:auto}.bar{height:112px;position:relative;isolation:isolate}.art{position:absolute;height:106px;width:50%;left:23%;bottom:0;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 38%,#000 65%,transparent)}h1{font-size:28px;letter-spacing:-.8px;margin:0 0 4px}small,.muted{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:22px;align-items:start}section,aside,dialog{background:#141c27;border:1px solid var(--line);border-radius:14px;padding:22px;color:inherit}section{margin-bottom:16px;scroll-margin:12px}h2{font-size:17px;margin:0 0 20px;letter-spacing:-.25px}.num{font:600 13px monospace;background:#153735;color:var(--mint);padding:7px;border-radius:7px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:17px}.full{grid-column:1/-1}label,.label{display:block;color:#cad5e1;font-size:13px;font-weight:550;margin-bottom:7px}input,textarea,select{background:#0e151f;width:100%;min-width:0;outline:none;padding:10px 12px}input:focus,textarea:focus,select:focus{border-color:var(--mint)}textarea{resize:vertical;min-height:77px}input::placeholder,textarea::placeholder{color:#788a9e}input[type=checkbox]{width:16px;accent-color:var(--mint);margin:0}.chips{flex-wrap:wrap;gap:7px}.chips button{padding:6px 11px;font-size:12px;border-radius:7px}.chips+input,.chips+textarea{margin-top:9px}.tri button{flex:1;padding:10px;font-size:14px}.tri button:before,.live:before{content:"";display:inline-block;background:var(--dot,var(--mint));width:7px;height:7px;border-radius:50%}.live{font-size:12px;color:var(--mint);font-weight:500;letter-spacing:0}.live:before{margin-right:6px}aside{position:sticky;top:14px;height:calc(100dvh - 200px);min-height:460px;display:flex;flex-direction:column;padding:0;overflow:hidden}aside h2{padding:19px 20px;margin:0;border-bottom:1px solid var(--line)}.pad{padding:16px 20px}.title{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.code{background:#0c131d;overflow:auto;flex:1;padding:18px 20px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.75 ui-monospace,Consolas,monospace;color:#c3ceda;border-block:1px solid var(--line)}.code em{font-style:normal;color:#91baf4}.code b{font-weight:600}.foot button{width:100%;font-size:14px}.foot label{margin-bottom:14px;font-weight:400}.avatar{background:#233b40;color:#81ebd4;border-radius:50%;padding:9px;font-weight:600}dialog{width:min(580px,95%);max-height:88vh}dialog::backdrop{background:#03080dcc}dialog .row,details,.entry{margin:12px 0}.entry{border-top:1px solid var(--line);padding-top:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#d6fff5;color:#09241e;border-radius:9px;padding:12px 18px;z-index:5}#toast:empty{display:none}*{scrollbar-color:#354353 transparent;scrollbar-width:thin}
+@media(max-width:1050px){main{width:96%}header{gap:10px;padding:0 2%}.grid{gap:12px}section{padding:16px}.hide{display:none}}
+@media(max-width:850px){.grid{display:block}aside{position:static;height:80vh;margin-bottom:20px}header,.bar{height:auto;flex-wrap:wrap;padding:14px 2%}nav{order:3;width:100%;gap:0}nav button:first-child{height:auto}.art{left:50%}.bar>.push{margin-left:0}.fields{grid-template-columns:1fr}.pad{padding:12px}.avatar{display:none}h1{font-size:24px}}
+#post{background:#1b1a1f;color:#f5f5f7;white-space:normal;font:400 16px/1.5 "gg sans","Segoe UI",system-ui,sans-serif;container-type:inline-size;padding:21px 16px 30px}
+#postTitle{font-size:26px;font-weight:600;line-height:1.25;margin:0 0 30px}
+.message{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px}
+#postAvatar{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:linear-gradient(140deg,#425477,#28263e 65%,#54363f);font-weight:650;color:white}
+.byline{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:7px;line-height:1.3}
+#postAuthor{color:#51b69f;font-weight:600;font-size:17px}
+.guild,.op{font-size:12px;padding:3px 6px;font-weight:650;background:#36353b;border-radius:5px}
+.op{background:#c9caff;color:#46479d;border-radius:14px}
+#posted{font-size:12px;color:#a6a5ad;margin-left:4px}
+#preview :is(div,li,blockquote,h1,h3){white-space:pre-wrap}
+#preview strong{font:inherit;font-weight:700;color:#fff;white-space:normal;letter-spacing:normal}
+#preview h1,#preview h3{margin:0;color:#fafafa;line-height:1.25;letter-spacing:normal;font-weight:750}
+#preview h1{font-size:clamp(21px,5.2cqi,26px)}
+#preview h3{font-size:18px}
+#preview ul{margin:0;list-style:none;padding-left:17px}
+#preview li{position:relative;line-height:1.55}
+#preview li:before{content:"";position:absolute;left:-16px;top:.59em;background:#888890;width:6px;height:6px;border-radius:50%}
+#preview .gap{height:24px}
+#preview ul+.gap{height:40px}
+#preview h1+.gap,#preview h3+.gap{height:11px}
+#preview code{background:#323237;padding:2px 4px;border-radius:4px}
+#preview blockquote{margin:0;padding-left:12px;border-left:4px solid #536276}
+@container(max-width:405px){.message{grid-template-columns:34px minmax(0,1fr);gap:9px}#postAvatar{width:34px;height:34px;font-size:13px}#preview{font-size:15px}#posted{margin:0}#postTitle{font-size:23px;margin-bottom:22px}}
+#matches{position:fixed;z-index:20;overflow:auto;background:#182330;border:1px solid #3c5264;border-radius:9px;padding:5px;box-shadow:0 12px 30px #0007}
+#matches [role=option]{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px;border-radius:6px;cursor:pointer;overflow-wrap:anywhere}
+#matches [aria-selected=true],#matches [role=option]:hover{background:#214540}
+#matches small{font-size:12px;white-space:nowrap;display:block;padding:4px}
+#matches mark{color:var(--mint);background:transparent;font-weight:700}
+.picker{padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,#9fb5c5 50%),linear-gradient(135deg,#9fb5c5 50%,transparent 50%);background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+#members .row{margin:6px 0}#members+button{margin:4px 0 18px}
+.locked>:not(#gate){display:none!important}body:not(.locked) #gate{display:none}#gate{max-width:520px;margin:12vh auto;padding:15px}.teamstrip{padding:10px 4%;background:#101922;flex-wrap:wrap}.teamstrip small{color:var(--mint)}nav{flex-wrap:wrap}
+</style><body class="locked"><div id="gate">Verbindung wird aufgebaut …</div>
+<header><strong class="row"><svg width="35" height="38" viewBox="0 0 36 40"><path fill="#57e3c0" d="M18 0 35 10V30L18 40 1 30V10Z"/><path stroke="#0c2022" stroke-width="6" d="M18 9V31M7 20H29"/></svg>ZENKAI <span>DE</span></strong>
+<nav><button data-i="edit" onclick="scrollTo(0,0)">Bericht</button><button data-i="folder" onclick="archive()">Lokal</button><button data-i="book" onclick="templates()">Vorlagen</button></nav>
+<button class="push icon" data-i="settings" onclick="settings()" aria-label="Einstellungen" title="Einstellungen"></button><div class="row"><span class="avatar">HS</span><div class="hide"><span id="profileName">Hakuto Shiba</span><br><small>Medizin-Nin</small></div></div></header><div class="row teamstrip"><button onclick="personnel()">Personal</button><button onclick="teamArchive()">Teamarchiv</button><button onclick="teamTemplates()">Teamvorlagen</button><button class="primary" onclick="finishReport()">Für das Team abschließen</button><small id="network" class="push"></small><button onclick="safe(syncTeam)">Aktualisieren</button><button onclick="logoutUser()">Abmelden</button></div>
+<main><div class="bar">
+<svg class="art" viewBox="0 0 600 110" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sun" x2="0" y2="1"><stop stop-color="#f9ae88"/><stop offset="1" stop-color="#b35b57"/></linearGradient><path id="pine" d="M0 0l-6 14 3-1-6 10 5-2-8 12H12L4 21l5 2-6-10 3 1Z"/></defs>
+<circle cx="345" cy="58" r="37" fill="url(#sun)"/><path fill="#243744" d="M0 92L120 38 171 64 236 28 265 48 280 43 327 75 366 60 383 63 466 22 510 57 600 33V110H0"/><path fill="#1b4850" d="M0 70L130 42 204 82 283 58 331 87 420 55 440 65 600 20V110H0"/><g fill="#101e29"><path d="M0 56L125 73 175 62 250 87 310 94 419 77 510 46 600 65V110H0"/><path d="M389 88V47h5v41m31 0V47h5v41M380 40q30 6 59 0l-4 7h-51zm4 13h51v4h-51zM407 45h5v10h-5z"/><use href="#pine" x="202" y="46"/><use href="#pine" x="220" y="57"/><use href="#pine" x="189" y="52"/><use href="#pine" x="453" y="42"/><use href="#pine" x="468" y="32"/><use href="#pine" x="485" y="37"/></g><path stroke="#111923" stroke-width="2" fill="none" d="M288 27l6 3 5-5m13 13 5 2 5-4m-45 3 4 2 4-3"/></svg>
+<div><h1>Patientenbericht</h1><small id="status">Neuer Entwurf</small></div><button class="push" data-i="save" onclick="saveTemplate()">Als Vorlage speichern</button><button class="primary" data-i="plus" onclick="fresh()">Neuer Bericht</button></div>
+<div class="grid"><div id="editor"></div><aside><h2><span data-i="eye"></span>Live-Vorschau<span class="push live">Discord · Team</span></h2>
+<div class="pad"><label>Discord-Post-Titel</label><div class="row"><div id="title" class="title"></div><button data-i="copy" onclick="copyText(d.name)">Discord-Titel kopieren</button></div></div>
+<div class="code" id="post" tabindex="0" aria-label="Discord-Beitragsvorschau">
+<div id="postTitle"></div>
+<div class="message"><div id="postAvatar" aria-hidden="true"></div>
+<div><div class="byline"><span id="postAuthor"></span><span class="guild">🌙 Moon</span><span class="op">OP</span><time id="posted"></time></div>
+<div id="preview"></div></div></div></div><div class="pad foot"><label class="row"><input type="checkbox" id="heading" checked onchange="update();$('post').scrollTop=0"> Mit Hauptüberschrift</label><button class="primary" data-i="copy" onclick="copyText(report())">Bericht kopieren</button><button hidden id="send" style="display:none;margin-top:8px" onclick="post(false)">An Discord senden</button></div></aside></div></main>
+<div id="matches" role="listbox" aria-label="Vorschläge" hidden></div><dialog id="modal"></dialog><div role="status" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+const $=id=>document.getElementById(id),esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const icons={edit:'M13 5H5v15h15v-8M10 14l1-4L19 2l3 3-8 8z',folder:'M2 6V4h8l2 3h10v13H2z',book:'M5 3h14v18l-7-5-7 5z',save:'M4 3h13l4 4v14H3V3zM8 3v6h8V3M8 21v-7h8v7',plus:'M12 4v16M4 12h16',eye:'M1 12Q12 -4 23 12Q12 28 1 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',copy:'M8 8h13v13H8zM4 16H3V3h13v1',settings:'M10 2h4l1 3 3 1 3 0 1 4-2 2 2 3-2 3-3-1-2 2-1 3h-4l-1-3-3-2-3 1-2-4 2-2-1-4 3-2 3 0zM16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0'}
+document.querySelectorAll('[data-i]').forEach(x=>x.insertAdjacentHTML('afterbegin','<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[x.dataset.i]+'"/></svg>'))
+const sections=['Patientendaten','Aufnahmegrund','Erstuntersuchung','Medizinischer Befund','Behandlung','Weiteres Vorgehen','Abschluss']
+const labels={name:'Name',date:'Datum',time:'Uhrzeit',doc:'Behandelnder Medizin-Nin',assist:'Assistierender Arzt',tri:'Triage-Stufe',cause:'Ursache der Verletzung',place:'Unfallort',complaint:'Beschwerde des Patienten',aware:'Bewusstseinszustand',breath:'Atmung/Kreislauf',visible:'Sichtbare Verletzungen',pain:'Schmerzen / weitere Symptome',inj:'Festgestellte Verletzungen',severity:'Schweregrad',other:'Weitere Auffälligkeiten',diag:'Verdachtsdiagnose',actions:'Durchgeführte Maßnahmen',jutsu:'Eingesetzte Jutsu / Hilfsmittel',med:'Verabreichte Heilmittel',reaction:'Reaktion auf die Behandlung',next:sections[5],end:sections[6]}
+const keys=Object.keys(labels),defaults={team:['Hakuto Shiba','Akahito Myamoto'],tri:['1','2','3'],jutsu:['Intensivheilung','Chakra-Skalpell','Medizinisches Siegel'],med:['Wundsalbe','Verband','Schmerzmittel','Chakra-Pille']}
+function blank(){let t=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString();return {...Object.fromEntries(keys.map(k=>[k,''])),id:Date.now()+'-'+Math.random(),date:t.slice(0,10),time:t.slice(11,16),doc:'Hakuto Shiba',assist:'Keiner',approx:false,level:'',steps:[]}}
+let storage='',modal=$('modal')
+let db={options:defaults,records:[],templates:[],draft:blank()},failed=false
+
+let d=db.draft,timer,hook=''
+function toast(msg){$('toast').textContent=msg;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',2700)}
+function save(){try{if(failed)throw Error();localStorage.setItem(storage,JSON.stringify(db));$('status').textContent='✓  Lokal gespeichert · '+(db.records.some(r=>r.id===d.id)?'Akte in Bearbeitung':'Entwurf')}catch{$('status').textContent='Speicherung fehlgeschlagen · JSON sichern'}}
+function join(a){return a.length>1?a.slice(0,-1).join(', ')+' und '+a.at(-1):a.join('')}
+function sentence(s){return !s||s==='-'||/[.!?]$/.test(s)?s:s+'.'}
+function measures(r){return r.steps.filter(s=>s.what.trim()).map(s=>sentence(s.what.trim().replace(/\.$/,'')+' ('+(s.who.trim()||r.doc)+')')).join(' ')}
+function report(r=d,head=$('heading').checked){
+let v={...r,date:r.date.split('-').reverse().join('.'),time:r.time?(r.approx?'ca. ':'')+r.time.replace(':','.')+' Uhr':'',actions:r.actions.trim()||measures(r),pain:(r.level?'Schmerzgrad: '+r.level+'. ':'')+r.pain}
+let out=head?'# Medizinischer Patientenbericht\n\n':''
+keys.forEach((k,i)=>{let n=[0,6,9,13,17,21,22].indexOf(i)
+if(n>=0)out+=n?'\n### '+sections[n]+'\n\n':'Patientendaten\n\n'
+let s=v[k].trim()
+if(['place','complaint','breath','aware','visible','pain','inj','med','reaction','next','end'].includes(k))s=sentence(s)
+out+=(i<21?'- **'+labels[k]+':** ':'')+(s||'-')+'\n'})
+return out+'\n**Unterschrift des behandelnden Medizin-Nin:**\n\n'+(r.doc.trim()||'-')}
+function refreshTime(){
+ $('posted').textContent='heute um '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr'
+}
+window.setInterval(refreshTime,30000)
+function update(){
+$('title').textContent=d.name||'Patientenname'
+$('preview').innerHTML=markdown(report())
+document.querySelector('.avatar').textContent=d.doc.split(/\s+/).map(w=>w.charAt(0)).join('').slice(0,2).toUpperCase()
+$('profileName').textContent=d.doc
+$('postTitle').textContent=d.name.trim()||'Patientenname'
+$('postAuthor').textContent=d.doc||'Medizin-Nin'
+$('postAvatar').textContent=document.querySelector('.avatar').textContent
+refreshTime()
+if($('signature'))$('signature').textContent=d.doc
+if($('auto'))$('auto').textContent=measures(d)||'Noch keine Maßnahmen'
+save()}
+async function copyText(s){if(!s.trim())return toast('Bitte einen Namen eingeben')
+try{await navigator.clipboard.writeText(s)}catch{let t=document.createElement('textarea');t.value=s;document.body.append(t);t.select();let ok=document.execCommand('copy');t.remove();if(!ok)return toast('Kopieren im Browser blockiert')}
+toast('In die Zwischenablage kopiert')}
+const choices={cause:['Trainingskampf','Mission','Unfall','Überfall'],place:['Nicht bekannt','Trainingsgelände','Dorfzentrum'],complaint:['Schmerzen','Blutung','Chakra-Ausfall'],aware:['Bei Bewusstsein','Benommen','Bewusstlos'],breath:['Normal','Instabil','Kritisch'],visible:['Hämatom an der Schulter','Blutung','Schürfwunde'],inj:['Prellung','Hämatom','Schnittwunde','Fraktur'],severity:['Leicht','Mittel','Schwer','Kritisch'],other:['-','Keine'],diag:['-','Keine'],reaction:['Der Patient konnte die Behandlungssituation anschließend verlassen.','Der Zustand stabilisierte sich.'],next:['Keine weiteren Maßnahmen aus der Aufnahme eindeutig ersichtlich.','Kontrolltermin in 3 Tagen.','Stationäre Aufnahme.'],end:['Die Behandlung wurde abgeschlossen. Der Patient verließ anschließend den Behandlungsbereich.','Die Behandlung wird fortgesetzt.']}
+const multi=['inj','med','jutsu','visible','complaint'],short={reaction:['Entlassen','Stabilisiert'],next:['Keine Maßnahmen','Kontrolltermin','Stationär'],end:['Abgeschlossen','Fortsetzung']}
+function options(k){return db.options[k]||choices[k]}
+function chips(k,a=options(k)){return '<div class="chips '+(k==='tri'?'tri':'')+'">'+a.map((v,i)=>'<button data-k="'+k+'" data-n="'+i+'" style="--dot:'+(['#55dbac','#ffbf62','#f77d81'][i]||'#aec6ed')+'">'+esc(short[k]?.[i]||v)+'</button>').join('')+'</div>'}
+function sync(){document.querySelectorAll('[data-k]').forEach(x=>{let k=x.dataset.k,v=k==='level'?String(+x.dataset.n+1):options(k)[x.dataset.n],active=multi.includes(k)?parts(d[k]).includes(v):d[k]===v;x.classList.toggle('on',active);x.setAttribute('aria-pressed',active)})}
+function parts(v){return v.split(/,\s*| und /).map(x=>x.trim()).filter(Boolean)}
+$('editor').onclick=e=>{let x=e.target.closest('[data-k]');if(!x)return
+let k=x.dataset.k,v=k==='level'?String(+x.dataset.n+1):options(k)[x.dataset.n]
+if(multi.includes(k)){let a=parts(d[k]);d[k]=join(a.includes(v)?a.filter(t=>t!==v):[...a,v])}else d[k]=d[k]===v?'':v
+if($(k))$(k).value=d[k];sync();update()}
+function field(k,html,wide=true){return '<div class="'+(wide?'full':'')+'"><label for="'+k+'">'+labels[k]+'</label>'+html+'</div>'}
+function input(k,ph='',extra=''){return '<input autocomplete="off" id="'+k+'" placeholder="'+ph+'" value="'+esc(d[k])+'" '+extra+' oninput="changeField(this)">'}
+function changeField(x){d[x.id]=x.value;if(x.id==='name')historyList();sync();update()}
+function area(k,ph){return '<textarea id="'+k+'" placeholder="'+ph+'" oninput="changeField(this)">'+esc(d[k])+'</textarea>'}
+function block(n,s){return '<section><h2><span class="num">0'+(n+1)+'</span>'+sections[n]+'</h2><div class="fields">'+s+'</div></section>'}
+function group(...ks){return ks.map(k=>field(k,chips(k)+(['aware','severity'].includes(k)?'':short[k]?area(k,'Vorlage wählen oder selbst schreiben'):input(k,'Eigene Angabe …')))).join('')}
+function render(){
+hideMenu();$('editor').innerHTML=
+block(0,field('name',input('name','Patientenname eingeben …','')+'<div id="history"></div>')+field('date',input('date','','type="date"'),false)+field('time','<div class="row">'+input('time','','type="time"')+'<label class="row" style="margin:0"><input type="checkbox" '+(d.approx?'checked':'')+' onchange="d.approx=this.checked;update()">ca.</label></div>',false)+field('doc',input('doc','',''),false)+field('assist',input('assist','Keiner',' onfocus="this.select()"'),false)+field('tri',chips('tri')))+
+block(1,group('cause','place','complaint'))+
+block(2,group('aware','breath','visible')+field('pain',chips('level',Array.from({length:10},(_,i)=>i+1))+input('pain','Weitere Symptome …')))+
+block(3,group('inj','severity','other','diag'))+
+block(4,field('actions','<div id="steps"></div><button onclick="addStep()">＋ Maßnahme hinzufügen</button><p class="muted" id="auto"></p><details '+(d.actions?'open':'')+'><summary>Maßnahmen manuell überschreiben</summary>'+area('actions','Leer lassen für automatische Ausgabe')+'</details>')+group('jutsu','med','reaction'))+
+block(5,group('next'))+block(6,group('end')+'<div class="full"><label>Unterschrift des behandelnden Medizin-Nin</label><b id="signature"></b></div><div class="chips full"><button class="primary" onclick="commit()">Lokal speichern</button><button onclick="finishReport()">Für das Team abschließen</button><button onclick="follow()">Folgebericht für Patient anlegen</button></div>')
+steps();historyList();sync();update()}
+function steps(){$('steps').innerHTML=d.steps.map((s,i)=>'<div class="row" style="margin-bottom:9px"><input aria-label="Maßnahme" data-kind="what" placeholder="Maßnahme" value="'+esc(s.what)+'" oninput="d.steps['+i+'].what=this.value;update()"><input aria-label="Ausführende Person" data-kind="who" data-step="'+i+'"  placeholder="Behandelnder Medizin-Nin" value="'+esc(s.who)+'" onfocus="this.select()" oninput="d.steps['+i+'].who=this.value;update()"><button aria-label="Entfernen" onclick="d.steps.splice('+i+',1);steps();update()">×</button></div>').join('');bindSearch()}
+function addStep(){d.steps.push({what:'',who:d.doc});steps();update();$('steps').lastChild.firstChild.focus()}
+function historyList(){let a=[...finished.map(x=>x.payload),...db.records].filter(r=>r.id!==d.id&&r.name.toLowerCase()===d.name.trim().toLowerCase());$('history').innerHTML=a.length?'<details><summary>Patientenhistorie ('+a.length+')</summary>'+a.map(r=>'<details><summary>'+esc(r.date+' · '+r.inj)+'</summary><pre>'+esc(report(r,false))+'</pre></details>').join('')+'</details>':''}
+const clone=x=>JSON.parse(JSON.stringify(x))
+function commit(silent=false){if(!d.name.trim()||!d.doc.trim()||!d.date||!d.time){toast('Name, Datum, Uhrzeit und Medizin-Nin ausfüllen');return false}
+d.name=d.name.trim();db.records=[clone(d),...db.records.filter(r=>r.id!==d.id)];save();if(!silent&&$('status').textContent.includes("Lokal"))toast('Akte aktualisiert');return true}
+function switchTo(r){modal.close();d=db.draft=clone(r);render();scrollTo(0,0);$('post').scrollTop=0}
+function leave(){let old=db.records.find(r=>r.id===d.id);if(JSON.stringify(d)===JSON.stringify(old||{...newDraft(),id:d.id,date:d.date,time:d.time}))return true
+if(d.name.trim()&&d.doc.trim()&&d.time&&d.date)return commit(true)
+return confirm('Unvollständigen Entwurf verwerfen?')}
+function newDraft(){return {...blank(),doc:me.display_name}}
+function fresh(){if(leave())switchTo(newDraft())}
+function follow(r=d){if(r===d&&!commit(true))return;if(r!==d&&!leave())return;switchTo({...newDraft(),name:r.name});$('history').querySelector('details')?.setAttribute('open','')}
+function show(title,html){modal.innerHTML='<h2>'+title+'<button class="push" onclick="modal.close()" aria-label="Schließen">×</button></h2>'+html;modal.showModal()}
+function archive(){show('Lokale Berichte','<div class="row"><input id="query" placeholder="Name, Befund, Datum …" oninput="results()"><select style="width:38%" id="filter" onchange="results()"><option value="">Alle Stufen</option>'+[...new Set([...db.options.tri,...db.records.map(r=>r.tri)])].filter(Boolean).map(v=>'<option value="'+esc(v)+'">Triage '+esc(v)+'</option>').join('')+'</select></div><button onclick="modal.close();commit()">Aktuellen Bericht speichern</button><div id="results"></div>');results()}
+function results(){$('results').innerHTML=db.records.map((r,i)=>report(r).toLowerCase().includes($('query').value.toLowerCase())&&(!$('filter').value||r.tri===$('filter').value)?'<div class="entry"><b>'+esc(r.name)+'</b> · '+esc(r.date.split('-').reverse().join('.')+' · '+r.time)+'<p>'+esc(r.inj||r.cause||'–')+'</p><div class="chips"><button onclick="openRecord('+i+')">Öffnen</button><button onclick="follow(db.records['+i+'])">Folgebericht</button><button onclick="removeItem('+i+',false)">Löschen</button></div></div>':'').join('')||'<p>Keine passenden Akten.</p>'}
+function openRecord(i){let r=db.records[i];if(d.id===r.id)return modal.close();if(leave())switchTo(r)}
+function removeItem(i,t){if(!confirm('Eintrag löschen?'))return;let [r]=(t?db.templates:db.records).splice(i,1);if(!t&&r.id===d.id)switchTo(newDraft());else{save();historyList();t?templates():archive()}}
+function saveTemplate(){let title=prompt('Vorlagenname (ohne Patient, Datum und Uhrzeit)');if(!title?.trim())return;db.templates.push({...clone(d),title,name:'',date:'',time:''});save();toast('Vorlage gespeichert')}
+function templates(){show('Vorlagen',db.templates.map((r,i)=>'<div class="entry"><b>'+esc(r.title)+'</b><div class="row"><button onclick="applyTemplate('+i+')">Neuer Bericht mit Vorlage</button><button onclick="removeItem('+i+',true)">Löschen</button></div></div>').join('')||'Speichere einen Bericht als Vorlage, um ihn hier wiederzuverwenden.')}
+function applyTemplate(i){if(!leave())return;let t=blank();switchTo({...db.templates[i],id:t.id,date:t.date,time:t.time})}
+function settings(){show('Einstellungen',(manages()?'<h3>Teamkatalog</h3>'+Object.keys(defaults).filter(k=>k!=='team').map(k=>'<label>'+(k==='team'?'Team-Mitglieder':labels[k])+'<input id="opt'+k+'" value="'+esc(db.options[k].join(', '))+'"></label>').join('')+'<small>Einträge mit Komma trennen</small><p><button onclick="saveCatalog()">Katalog für alle speichern</button></p>':'')+'<h3>Lokale Daten</h3><p>Entwürfe, lokale Berichte und persönliche Vorlagen bleiben im Browserprofil. Das JSON enthält diese Daten und die aktuellen Optionen im Klartext. Teamabschlüsse, Personal und Teamvorlagen liegen in Supabase und sind für aktive Mitglieder sichtbar. Nur fiktive RP-Daten verwenden.</p><div class="row"><button onclick="backup()">JSON exportieren</button><button onclick="$(\'file\').click()">JSON importieren</button><input id="file" hidden type="file" accept=".json" onchange="restore(this.files[0])"></div><small>Das Backup enthält den Entwurf, alle Akten, Vorlagen und Optionen im Klartext.</small><h3>Discord-Webhook</h3><label class="row"><input id="enable" type="checkbox" '+(hook?'checked':'')+'>Für diese Sitzung aktivieren</label><small>Nur fiktive RP-Daten verwenden. Prüfe Serverregeln und Datenschutz vor dem Versand. Die URL geheim halten. Nur für normale Textkanäle.</small><div class="row"><input id="url" type="password" placeholder="Discord-Webhook-URL" value="'+esc(hook)+'"><button onclick="post(true)">Testnachricht</button></div><button class="primary" onclick="configure()">Einstellungen speichern</button><p id="notice"></p>')}
+function validURL(s){return /^https:\/\/discord\.com\/api\/webhooks\/\d+\/[\w.-]+$/.test(s)}
+function configure(){
+let url=$('enable').checked?$('url').value.trim():''
+if($('enable').checked&&!validURL(url))return $('notice').textContent='Discord-Webhook-URL prüfen.'
+hook=url;$('send').style.display=hook?'flex':'none';$('send').hidden=!hook;modal.close();render()}
+async function post(test){let url=test?$('url').value.trim():hook,content=test?'Zenkai DE · Webhook-Test':report()
+if(test&&!$('enable').checked||!validURL(url))return alert('Webhook aktivieren und Discord-URL prüfen.')
+if(content.length>2000)return alert('Über 2.000 Zeichen. Bitte manuell aufteilen.')
+if(!confirm(test?'Testnachricht an Discord senden?':'Bericht an Discord senden?'))return
+try{let res=await fetch(url+'?wait=true',{method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify({content,allowed_mentions:{parse:[]}})});if(!res.ok)throw Error();alert('Gesendet.')}catch{alert('Versand nicht bestätigt. Bitte Discord prüfen.')}}
+function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='Zenkai-'+blank().date+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function valid(r){return r&&Object.keys(blank()).every(k=>k==='steps'?Array.isArray(r.steps)&&r.steps.every(s=>typeof s.what==='string'&&typeof s.who==='string'):typeof r[k]===typeof blank()[k])}
+async function restore(f){if(!f)return;try{let x=JSON.parse(await f.text());if(!valid(x.draft)||!x.records.every(valid)||!x.templates.every(valid)||!Object.keys(defaults).every(k=>Array.isArray(x.options[k])&&x.options[k].length&&x.options[k].every(s=>typeof s==='string')))throw Error()
+if(confirm('Alle lokalen Daten durch Backup mit '+x.records.length+' Akten ersetzen?')){x.options=db.options;db=x;failed=false;switchTo(x.draft)}}catch{alert('Ungültiges Backup.')}}
+// Markdown subset. Only fixed tags are emitted, all text is escaped.
+function inlineMD(text){
+ const token=/`([^`\n]+)`|\*\*([^*\n]+)\*\*|\*([^*\n]+)\*/g
+ let html='',pos=0
+ for(const m of text.matchAll(token)){
+  const tag=m[1]?'code':m[2]?'strong':'em'
+  html+=esc(text.slice(pos,m.index))+'<'+tag+'>'+esc(m[1]||m[2]||m[3])+'</'+tag+'>'
+  pos=m.index+m[0].length
+ }
+ return html+esc(text.slice(pos))
+}
+function markdown(raw){
+ let html='',listOpen=false
+ for(const line of raw.split(/\r?\n/)){
+  if(line.startsWith('- ')){
+   if(!listOpen)html+='<ul>'
+   listOpen=true
+   html+='<li>'+inlineMD(line.slice(2))+'</li>'
+   continue
+  }
+  if(listOpen){html+='</ul>';listOpen=false}
+  if(!line.trim()){html+='<div class="gap"></div>';continue}
+  const prefix=['### ','# ','> '].find(p=>line.startsWith(p))||''
+  const tag=({'### ':'h3','# ':'h1','> ':'blockquote'})[prefix]||'div'
+  html+='<'+tag+'>'+inlineMD(line.slice(prefix.length))+'</'+tag+'>'
+ }
+ return html+(listOpen?'</ul>':'')
+}
+const fold=s=>s.trim().toLocaleLowerCase('de')
+const staffKey=k=>['doc','assist','who'].includes(k)
+function suggestions(k,query){
+ const q=fold(query),items=new Map()
+ function add(value,source){
+  if(typeof value!=='string')return
+  const key=fold(value)
+  if(!key||key==='-'||!key.includes(q))return
+  if(staffKey(k)&&q&&!key.startsWith(q)&&!key.includes(' '+q))return
+  const item=items.get(key)||{value:value.trim(),count:0,templates:0,source,rank:key===q?3:key.startsWith(q)?2:key.includes(' '+q)?1:0}
+  if(source==='Akte')item.count++
+  if(source==='Vorlage')item.templates++
+  items.set(key,item)
+ }
+ if(staffKey(k)){
+  if(k==='assist')add('Keiner','Ohne Assistenz')
+  db.options.team.forEach(v=>add(v,'Team'))
+ }else{
+  const presets=k==='what'?['Medizinische Untersuchung','Wundsalbe aufgetragen','Verband angelegt','Intensivheilung durchgeführt',...db.options.jutsu]:options(k)||[]
+  presets.forEach(v=>add(v,'Auswahl'))
+  function collect(r,source){
+   if(k==='what')r.steps.forEach(s=>add(s.what,source))
+   else add(r[k],source)
+  }
+  db.records.forEach(r=>collect(r,'Akte'));finished.forEach(x=>collect(x.payload,'Akte'))
+  db.templates.forEach(r=>collect(r,'Vorlage'))
+ }
+ return [...items.values()].sort((a,b)=>b.rank-a.rank||b.count-a.count||b.templates-a.templates)
+}
+const menu=$('matches')
+let active=null,rows=[],cursor=-1
+function hideMenu(){
+ if(active){
+  if(staffKey(active.dataset.key))active.value=active.dataset.selected
+  active.setAttribute('aria-expanded','false')
+  active.removeAttribute('aria-activedescendant')
+ }
+ menu.hidden=true;active=null;rows=[];cursor=-1
+}
+function positionMenu(){
+ if(!active||menu.hidden)return
+ const box=active.getBoundingClientRect()
+ if(box.bottom<0||box.top>innerHeight)return hideMenu()
+ const width=Math.min(Math.max(310,box.width),innerWidth-20)
+ const up=innerHeight-box.bottom<225&&box.top>innerHeight-box.bottom
+ Object.assign(menu.style,{width:width+'px',left:Math.max(10,Math.min(box.left,innerWidth-width-10))+'px',
+  maxHeight:Math.min(275,Math.max(60,(up?box.top:innerHeight-box.bottom)-15))+'px',
+  top:up?'auto':box.bottom+5+'px',bottom:up?innerHeight-box.top+5+'px':'auto'})
+}
+function highlight(i){
+ cursor=i
+ Array.from(menu.children).forEach((el,n)=>el.setAttribute('aria-selected',n===i))
+ if(i>=0){
+  active.setAttribute('aria-activedescendant','suggestion-'+i)
+  const el=menu.children[i]
+  if(el.offsetTop<menu.scrollTop)menu.scrollTop=el.offsetTop
+  if(el.offsetTop+el.offsetHeight>menu.scrollTop+menu.clientHeight)menu.scrollTop=el.offsetTop+el.offsetHeight-menu.clientHeight
+ }
+}
+function suggest(el,query){
+ if(active&&el!==active)hideMenu()
+ active=el
+ const k=el.dataset.key,q=fold(query)
+ rows=suggestions(k,query)
+ if(!staffKey(k))rows=rows.slice(0,12)
+ menu.innerHTML=rows.map((r,i)=>{
+  const at=fold(r.value).indexOf(q)
+  const title=q?esc(r.value.slice(0,at))+'<mark>'+esc(r.value.slice(at,at+q.length))+'</mark>'+esc(r.value.slice(at+q.length)):esc(r.value)
+  const note=r.count?r.count+'× aus Akten':r.templates?'Vorlage':r.source
+  return '<div role="option" id="suggestion-'+i+'" data-index="'+i+'"><span>'+title+'</span><small>'+esc(note)+'</small></div>'
+ }).join('')
+ if(!rows.length&&staffKey(k))menu.innerHTML='<small>Kein Treffer · Team in Einstellungen pflegen</small>'
+ menu.hidden=!menu.childElementCount
+ el.setAttribute('aria-expanded',!menu.hidden)
+ el.removeAttribute('aria-activedescendant')
+ menu.scrollTop=0;cursor=-1;positionMenu()
+ if(rows.length&&q&&staffKey(k))highlight(0)
+}
+function choose(i){
+ if(!active||!rows[i])return
+ const el=active,value=rows[i].value
+ hideMenu()
+ el.value=value
+ if(staffKey(el.dataset.key)){
+  el.dataset.selected=value
+  if(el.dataset.key==='who'){d.steps[Number(el.dataset.step)].who=value;update()}
+  else changeField(el)
+ }else el.dispatchEvent(new Event('input',{bubbles:true}))
+ hideMenu()
+}
+menu.addEventListener('mousedown',e=>{if(e.target.closest('[data-index]'))e.preventDefault()})
+menu.addEventListener('click',e=>{const option=e.target.closest('[data-index]');if(option)choose(Number(option.dataset.index))})
+window.addEventListener('resize',positionMenu)
+window.addEventListener('scroll',positionMenu)
+function bindSearch(){
+ document.querySelectorAll('#editor input:not([type]),#editor textarea').forEach(el=>{
+  if(el.dataset.key)return
+  const k=el.id||el.dataset.kind
+  if(!k)return
+  const staff=staffKey(k)
+  el.dataset.key=k
+  el.setAttribute('role','combobox')
+  el.setAttribute('aria-autocomplete','list')
+  el.setAttribute('aria-controls','matches')
+  el.setAttribute('aria-expanded','false')
+  el.autocomplete='off'
+  if(staff){
+   el.dataset.selected=el.value
+   el.classList.add('picker')
+   el.removeAttribute('oninput')
+   el.removeAttribute('onfocus')
+  }
+  el.addEventListener('focus',()=>{if(staff)el.select();suggest(el,'')})
+  el.addEventListener('click',()=>{if(staff&&el.value===el.dataset.selected)el.select();if(menu.hidden)suggest(el,staff&&el.value===el.dataset.selected?'':el.value)})
+  el.addEventListener('input',()=>suggest(el,el.value))
+  el.addEventListener('blur',()=>{if(active===el)hideMenu()})
+  el.addEventListener('keydown',e=>{
+   if(e.isComposing)return
+   if(e.key==='Escape'){hideMenu();return}
+   if(['ArrowDown','ArrowUp'].includes(e.key)){
+    if(menu.hidden)suggest(el,'')
+    if(!rows.length)return
+    e.preventDefault()
+    highlight(cursor<0?(e.key==='ArrowDown'?0:rows.length-1):(cursor+(e.key==='ArrowDown'?1:-1)+rows.length)%rows.length)
+   }else if(e.key==='Enter'&&cursor>=0&&!e.shiftKey){e.preventDefault();choose(cursor)}
+  })
+ })
+}
+function addMember(name=''){
+ const row=document.createElement('div')
+ row.className='row'
+ row.innerHTML='<input aria-label="Teammitglied" placeholder="Name des Medizin-Nin"><button aria-label="Teammitglied entfernen" title="Entfernen">×</button>'
+ row.firstChild.value=name
+ row.lastChild.onclick=()=>row.remove()
+ $('members').append(row)
+ if(!name)row.firstChild.focus()
+}
+
+// Nur öffentliche Projektwerte
+const PROJECT_URL='https://prstmajhhcvcnhdznpog.supabase.co', PUBLISHABLE_KEY='sb_publishable_iepRcInlhFzd6f2PXItW1w_oROCgbQi'
+const levels={pending:'Wartet',member:'Mitarbeiter',manager:'Verwaltung',admin:'Administrator',rejected:'Abgelehnt oder gelöst'}
+let client,uid,me,peopleList=[],shared=[],finished=[],busy=false,ready=false
+const manages=()=>['admin','manager'].includes(me?.access_level)
+const approved=x=>['admin','manager','member'].includes(x.access_level)
+function gateScreen(title,msg,buttons=''){
+ document.body.classList.add('locked')
+ $('gate').innerHTML='<section><h2>'+esc(title)+'</h2><p>'+esc(msg)+'</p><div class="chips">'+buttons+'</div></section>'
+}
+const logout='<button onclick="logoutUser()">Abmelden</button>'
+async function logoutUser(){
+ document.body.classList.add('locked')
+ try{await client.auth.signOut({scope:'local'})}finally{location.reload()}
+}
+async function run(q){
+ const {data,error}=await q
+ if(error)throw error
+ return data
+}
+async function safe(job){
+ try{await job()}catch(err){alert(err.code==='23505'?'Dieser Name oder Bericht existiert bereits.':'Aktion fehlgeschlagen. Verbindung und Rechte prüfen. '+(err.message||''))}
+}
+async function start(){
+ if(!PROJECT_URL||!PUBLISHABLE_KEY.startsWith('sb_publishable_'))return gateScreen('Zenkai DE · Teamversion','Publishable Key in index.html eintragen. Siehe Einrichtung.md.')
+ if(!window.supabase)return gateScreen('Verbindung fehlt','Supabase-Bibliothek konnte nicht geladen werden. Internetverbindung prüfen und neu laden.')
+ client=window.supabase.createClient(PROJECT_URL,PUBLISHABLE_KEY,{auth:{flowType:'pkce'}})
+ const session=(await run(client.auth.getSession())).session
+ if(!session)return gateScreen('Zenkai DE · Medizinportal','Mit Discord anmelden. Die Verwaltung prüft neue Anträge.', '<button class="primary" onclick="login()">Mit Discord anmelden</button>')
+ uid=session.user.id
+ client.auth.onAuthStateChange((event,s)=>{if(!s||s.user.id!==uid){document.body.classList.add('locked');location.reload()}})
+ storage='zenkai-team-v1:'+uid
+ await syncTeam()
+ window.setInterval(()=>syncTeam().catch(()=>{$('network').textContent='Synchronisierung fehlgeschlagen'}),45000)
+}
+function login(){safe(()=>run(client.auth.signInWithOAuth({provider:'discord',options:{redirectTo:location.origin+location.pathname}})))}
+function requestAccess(){safe(async()=>{
+ const staff_id=$('rpname').value
+ if(!staff_id)return alert('Bitte Charakter wählen.')
+ const table=client.from('zk_people')
+ await run((me?table.update({staff_id,access_level:'pending'}).eq('id',uid):table.insert({staff_id})).select().single())
+ await syncTeam()
+})}
+async function allRows(table,order){
+ const data=[]
+ for(let i=0;;i+=250){
+  const batch=await run(client.from(table).select('*').order(order,{ascending:false}).range(i,i+249))
+  data.push(...batch)
+  if(batch.length<250)return data
+ }
+}
+async function syncTeam(){
+ if(busy)return
+ busy=true
+ try{
+ const staff=await allRows('zk_staff','display_name')
+ staff.reverse()
+ const list=(await allRows('zk_people','created_at')).map(p=>({...p,display_name:staff.find(s=>s.id===p.staff_id)?.display_name||''}))
+ const self=list.find(p=>p.id===uid)
+ if(!self||!approved(self)||!self.display_name){
+  if(ready){location.reload();return}
+  me=self
+  const previous=$('rpname')?.value
+  const options=staff.filter(s=>s.active).map(s=>'<option value="'+esc(s.id)+'" '+(previous===s.id?'selected':'')+'>'+esc(s.display_name)+' · '+esc(s.rank_name)+'</option>').join('')
+  gateScreen(!self?'Charakter verknüpfen':levels[self.access_level],self?.access_level==='pending'?'Dein Antrag wartet auf Freigabe. Du kannst die Auswahl korrigieren.': 'Wähle deinen eigenen RP-Charakter. Fehlt er, kontaktiere die Verwaltung.',
+   '<select aria-label="Charakter" id="rpname"><option value="">Charakter wählen …</option>'+options+'</select><button class="primary" onclick="requestAccess()">Verknüpfung beantragen</button><button onclick="location.reload()">Aktualisieren</button>'+logout)
+  return
+ }
+ const config=await allRows('zk_shared','key')
+ const recent=await run(client.from('zk_reports').select('id').order('id',{ascending:false}).limit(1))
+ const reports=ready&&recent[0]?.id===finished[0]?.id?finished:await allRows('zk_reports','id')
+ if(!ready){
+  try{const local=localStorage.getItem(storage);if(local)db=JSON.parse(local);else db.draft.doc=self.display_name}catch{failed=true}
+  d=db.draft
+ }
+ const changed=!ready||JSON.stringify(roster)!==JSON.stringify(staff)||JSON.stringify(list)!==JSON.stringify(peopleList)||JSON.stringify(config)!==JSON.stringify(shared)||reports.length!==finished.length
+ if(ready&&me.display_name!==self.display_name&&d.doc===me.display_name)d.doc=self.display_name
+ roster=staff;me=self;peopleList=list;shared=config;finished=reports.filter(x=>valid(x.payload))
+ const opts=config.find(x=>x.key==='options')?.payload||defaults
+ db.options={team:staff.filter(x=>x.active).map(x=>x.display_name)}
+ for(const k of ['med','jutsu','tri'])db.options[k]=Array.isArray(opts[k])&&opts[k].every(v=>typeof v==='string')?opts[k]:defaults[k]
+ if(ready&&changed&&modal.open&&$('staffQuery'))toast('Daten aktualisiert · Personal erneut öffnen')
+ if(!ready){document.body.classList.remove('locked');$('gate').innerHTML=''}
+ ready=true
+ if(changed){
+  if(!$('editor').contains(document.activeElement))render()
+  else {historyList();$('editor').addEventListener('focusout',function deferred(){
+    setTimeout(()=>{if(!$('editor').contains(document.activeElement)){render();$('editor').removeEventListener('focusout',deferred)}},200)
+  })}
+ }
+ $('network').textContent='● Online · '+levels[me.access_level]
+ }finally{busy=false}
+}
+let roster=[],panelStaff=[],panelAccounts=[]
+function personnel(){
+ panelStaff=clone(roster);panelAccounts=clone(peopleList)
+ const requests=panelAccounts.filter(p=>p.access_level==='pending')
+ show('Personal','<div class="row"><small>'+esc(me.display_name)+' · '+levels[me.access_level]+'</small>'+logout+'</div>'+
+ (manages()?'<h3>Anträge ('+requests.length+')</h3>'+requests.map(p=>{
+ const r=panelStaff.find(r=>r.id===p.staff_id)
+ const i=panelAccounts.indexOf(p)
+ return '<div class="entry"><b>'+esc(r?.display_name||'Unbekannt')+'</b><p>Discord-ID '+esc(p.discord_id)+'</p><div class="chips">'+(r?.active&&!panelAccounts.some(x=>x.staff_id===p.staff_id&&approved(x))?'<button class="primary" onclick="decide('+i+',1)">Freigeben</button>':'Profil nicht verfügbar')+'<button onclick="decide('+i+',0)">Ablehnen</button></div></div>'}).join('')+
+ '<details class="entry"><summary>＋ Profil hinzufügen</summary>'+staffForm(-1)+'</details>':'')+
+ '<input type="search" id="staffQuery" placeholder="Name, Rang oder Bereich suchen" oninput="filterStaff()"><p id="staffCount"></p><div id="directory"></div>')
+ filterStaff()
+}
+function staffForm(i){
+ const s=panelStaff[i]||{}
+ return '<div class="entry">'+['Charaktername','Rang im Spiel','Bereiche und Funktionen'].map((l,n)=>'<label>'+l+'<input id="field'+i+'_'+n+'" value="'+esc([s.display_name,s.rank_name,s.department][n])+'"></label>').join('')+'<button onclick="writeStaff('+i+')">Profil speichern</button></div>'
+}
+function filterStaff(){
+ const q=fold($('staffQuery').value)
+ let count=0
+ $('directory').innerHTML=panelStaff.map((s,i)=>{
+ if(!fold([s.display_name,s.rank_name,s.department].join(' ')).includes(q))return ''
+ count++
+ const p=panelAccounts.find(x=>x.staff_id===s.id&&approved(x))
+ const j=panelAccounts.indexOf(p)
+ const admin=me.access_level==='admin'
+ const canEdit=admin||(manages()&&(!p||p.access_level==='member'))
+ let body='<p>'+esc(s.department||'Kein Bereich hinterlegt')+'</p>'
+ if(manages()){
+ body+='<small>'+(p?levels[p.access_level]+' · Discord-ID '+esc(p.discord_id):'Unverknüpft')+'</small>'
+ if(canEdit){
+ body+=staffForm(i)
+ if(!p)body+='<button onclick="toggleStaff('+i+')">'+(s.active?'Deaktivieren':'Reaktivieren')+'</button>'
+ else if(p.id!==uid){
+ if(admin)body+='<div class="row"><select aria-label="Website-Rolle" id="role'+j+'">'+['member','manager','admin'].map(k=>'<option value="'+k+'" '+(p.access_level===k?'selected':'')+'>'+levels[k]+'</option>').join('')+'</select><button onclick="decide('+j+',2)">Rolle ändern</button></div>'
+ body+='<button onclick="decide('+j+',0)">Verknüpfung aufheben</button>'
+ }else body+='<p>Die eigene Verknüpfung ist geschützt.</p>'
+ }
+ }
+ return '<details class="entry"><summary>'+esc(s.display_name)+' · '+esc(s.rank_name)+(s.active?'':' · Inaktiv')+(manages()&&p?' · Verknüpft':'')+'</summary>'+body+'</details>'
+ }).join('')
+ $('staffCount').textContent=count+' von '+panelStaff.length+' Profilen'
+}
+function decide(i,action){safe(async()=>{
+ const p=panelAccounts[i],s=panelStaff.find(s=>s.id===p.staff_id)
+ const level=action===2?$('role'+i).value:action?'member':'rejected'
+ const label=action?levels[level]:approved(p)?'Verknüpfung aufheben':'Antrag ablehnen'
+ if(!confirm(s.display_name+' · Discord-ID '+p.discord_id+'\n'+label+'? Bitte Identität im Spiel prüfen.'))return
+ await run(client.from('zk_people').update({access_level:level}).eq('id',p.id).eq('staff_id',p.staff_id).eq('access_level',p.access_level).select().single())
+ await refreshStaff()
+})}
+async function refreshStaff(){
+ while(busy)await new Promise(r=>setTimeout(r,80))
+ await syncTeam();personnel()
+}
+function toggleStaff(i){safe(async()=>{
+ const s=panelStaff[i]
+ if(!confirm(s.display_name+(s.active?' deaktivieren?':' reaktivieren?')))return
+ await run(client.from('zk_staff').update({active:!s.active}).eq('id',s.id).select().single())
+ await refreshStaff()
+})}
+function writeStaff(i){safe(async()=>{
+ const [display_name,rank_name,department]=[0,1,2].map(n=>$('field'+i+'_'+n).value.trim())
+ if(display_name.length<2||!rank_name||fold(display_name)==='keiner')return alert('Name und Rang prüfen.')
+ const row={display_name,rank_name,department},table=client.from('zk_staff')
+ await run((i<0?table.insert(row):table.update(row).eq('id',panelStaff[i].id)).select().single())
+ await refreshStaff()
+})}
+function finishReport(){safe(async()=>{
+ if(![d.name,d.date,d.time].every(v=>v.trim()))return alert('Name, Datum und Uhrzeit ausfüllen.')
+ if(me.display_name!==d.doc)return alert('Zum Abschluss den eigenen Medizin-Nin auswählen.')
+ const r=clone(d)
+ if(!confirm('Dauerhaft für alle aktiven Mitarbeiter speichern?\n\n'+report(r,false)))return
+ await run(client.from('zk_reports').insert({payload:r}))
+ if(JSON.stringify(r)===JSON.stringify(d))switchTo(newDraft())
+ toast('Im Teamarchiv gespeichert')
+ await syncTeam()
+})}
+function teamArchive(){
+ show('Teamarchiv','<input id="searchTeam" placeholder="Name, Datum, Befund …" oninput="showReports()"><div id="hits"></div>')
+ showReports()
+}
+function showReports(){
+ const query=fold($('searchTeam').value)
+ const matches=finished.filter(x=>fold(report(x.payload,false)).includes(query))
+ $('hits').innerHTML='<p>'+matches.length+' Abschlüsse</p>'+matches.slice(0,100).map(x=>'<details class="entry"><summary>'+esc(x.payload.name+' · '+x.payload.date+' · '+x.payload.doc)+'</summary>'+markdown(report(x.payload,false))+'<button onclick="followTeam('+Number(x.id)+')">Folgebericht</button></details>').join('')+(matches.length>100?'Suche weiter eingrenzen.':'')
+}
+function followTeam(id){
+ const r=finished.find(x=>x.id===id)?.payload
+ if(r&&leave())switchTo({...newDraft(),name:r.name})
+}
+function teamTemplates(){
+ const items=shared.filter(x=>x.key.startsWith('template:')&&valid(x.payload))
+ show('Teamvorlagen',items.map(x=>'<div class="entry">'+esc(x.payload.title)+'<div class="row"><button onclick="useShared('+shared.indexOf(x)+')">Verwenden</button>'+(manages()?'<button onclick="deleteShared('+shared.indexOf(x)+')">Löschen</button>':'')+'</div></div>').join('')+(manages()?'<button onclick="publishTemplate()">Aktuellen Bericht als Vorlage teilen</button>':''))
+}
+function useShared(i){if(leave()){const t=newDraft();switchTo({...shared[i].payload,id:t.id,doc:t.doc,name:'',date:t.date,time:t.time})}}
+function publishTemplate(){safe(async()=>{
+ const title=prompt('Name der Teamvorlage')
+ if(!title?.trim())return
+ const r={...clone(d),title,id:crypto.randomUUID(),date:'',time:'',name:'',doc:'',assist:'Keiner',steps:d.steps.map(s=>({what:s.what,who:''}))}
+ if(!confirm('Freitext auf Patientendaten prüfen. Diese Vorlage teilen?\n'+report(r,false)))return
+ await run(client.from('zk_shared').insert({key:'template:'+r.id,payload:r}));await syncTeam();teamTemplates()
+})}
+function deleteShared(i){safe(async()=>{
+ if(!confirm('Teamvorlage löschen?'))return
+ await run(client.from('zk_shared').delete().eq('key',shared[i].key));await syncTeam();teamTemplates()
+})}
+function saveCatalog(){safe(async()=>{
+ const payload={}
+ for(const k of ['med','jutsu','tri']){
+  payload[k]=[...new Set($('opt'+k).value.split(',').map(s=>s.trim()).filter(Boolean))]
+  if(!payload[k].length)return alert('Alle Listen ausfüllen.')
+ }
+ await run(client.from('zk_shared').upsert({key:'options',payload}));await syncTeam();modal.close();render()
+})}
+
+start().catch(e=>gateScreen('Verbindung prüfen',e.message||'Projekt und SQL-Einrichtung prüfen.',logout))
+</script></html>
